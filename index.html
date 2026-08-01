@@ -1,29 +1,114 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hello, world!</title>
-    <style>
-      :root { color-scheme: light dark; }
-      body {
-        display: grid;
-        min-height: 100vh;
-        margin: 0;
-        place-items: center;
-        font-family: system-ui, sans-serif;
-        background: #f6f8fb;
-        color: #172033;
-      }
-      main { text-align: center; padding: 2rem; }
-      h1 { font-size: clamp(2.5rem, 10vw, 5rem); margin: 0; }
-      p { color: #5b6578; font-size: 1.125rem; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>Hello, world!</h1>
-      <p>Your site is ready.</p>
-    </main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn the data, algorithms, and compute behind generative AI.">
+  <title>Model Foundations — Learn Generative AI</title>
+  <style>
+    :root { --ink:#17221f; --muted:#62716c; --paper:#f7f6f1; --white:#fffefa; --line:#d9dfd7; --lime:#d8fa69; --mint:#d9f4e6; --blue:#dcecff; --coral:#ffddd2; --dark:#13231d; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1120px, calc(100% - 40px)); margin:auto; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:.77rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#456057; }
+    .eyebrow::before { content:""; width:9px; height:9px; border-radius:50%; background:#42a879; box-shadow:0 0 0 4px #d8f1e4; }
+    nav { height:72px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { display:flex; gap:10px; align-items:center; font-weight:850; letter-spacing:-.04em; font-size:1.08rem; }
+    .brand-mark { width:29px; height:29px; border:2px solid var(--ink); border-radius:9px 9px 9px 2px; display:grid; place-items:center; font-size:15px; background:var(--lime); }
+    .nav-links { display:flex; gap:25px; font-size:.9rem; color:var(--muted); font-weight:650; }
+    .button { display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:9px; font-size:.92rem; font-weight:800; border:1px solid var(--ink); cursor:pointer; transition:.2s transform,.2s background; }
+    .button:hover { transform:translateY(-2px); }
+    .button.dark { background:var(--dark); color:white; }
+    .button.light { background:var(--white); }
+    .hero { padding:90px 0 72px; display:grid; grid-template-columns:1.08fr .92fr; gap:52px; align-items:center; }
+    h1 { margin:17px 0 20px; max-width:670px; font-size:clamp(3.1rem, 7vw, 6rem); line-height:.96; letter-spacing:-.075em; }
+    .hero h1 em { font-style:normal; color:#3e9470; }
+    .lede { max-width:580px; font-size:1.17rem; color:var(--muted); }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+    .hero-card { position:relative; min-height:372px; border:1px solid var(--ink); border-radius:18px; overflow:hidden; padding:22px; background:var(--dark); color:white; box-shadow:8px 8px 0 var(--lime); }
+    .terminal-top { display:flex; justify-content:space-between; color:#a7b7ae; font:700 .72rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:.05em; }
+    .terminal-line { margin-top:42px; font:600 .86rem/2 ui-monospace, SFMono-Regular, Menlo, monospace; color:#bed0c6; }
+    .terminal-line b { color:var(--lime); }
+    .terminal-output { margin-top:26px; padding:18px; border:1px solid #395146; border-radius:11px; background:#1c3229; }
+    .terminal-output strong { display:block; margin-bottom:8px; font-size:1.35rem; letter-spacing:-.04em; color:var(--lime); }
+    .chip { position:absolute; display:flex; align-items:center; gap:8px; bottom:20px; right:20px; background:var(--coral); color:var(--ink); padding:8px 11px; border:1px solid var(--ink); border-radius:99px; font-size:.76rem; font-weight:850; transform:rotate(-3deg); }
+    .section { padding:86px 0; border-top:1px solid var(--line); }
+    .section-head { max-width:650px; margin-bottom:35px; }
+    h2 { margin:10px 0; font-size:clamp(2rem,4vw,3.35rem); letter-spacing:-.06em; line-height:1; }
+    .section-head p { color:var(--muted); margin:0; font-size:1.05rem; }
+    .principles { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .principle { min-height:325px; border:1px solid var(--ink); border-radius:14px; padding:23px; display:flex; flex-direction:column; }
+    .principle:nth-child(1) { background:var(--mint); } .principle:nth-child(2) { background:var(--blue); } .principle:nth-child(3) { background:var(--coral); }
+    .num { font:800 .86rem ui-monospace, monospace; opacity:.65; }
+    h3 { margin:28px 0 8px; font-size:1.65rem; letter-spacing:-.055em; }
+    .principle p { color:#3d4c47; margin:0; }
+    .principle ul { padding-left:18px; margin:17px 0 0; font-size:.9rem; font-weight:650; }
+    .principle li { margin:5px 0; }
+    .lab { display:grid; grid-template-columns:1fr .92fr; border:1px solid var(--ink); border-radius:15px; overflow:hidden; background:var(--white); }
+    .lab-copy { padding:38px; background:var(--lime); }
+    .lab-copy h2 { font-size:2.55rem; } .lab-copy p { max-width:445px; }
+    .lab-ui { padding:35px; }
+    .control { margin:18px 0 25px; }
+    .control label { display:flex; justify-content:space-between; font-weight:800; font-size:.9rem; }
+    output { color:#26785a; }
+    input[type="range"] { width:100%; accent-color:#247c59; margin-top:10px; }
+    .estimate { padding:18px; border-radius:10px; background:#edf1eb; }
+    .estimate-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:11px; }
+    .metric { padding:11px; background:white; border:1px solid var(--line); border-radius:8px; }
+    .metric span { display:block; font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:800; }
+    .metric strong { display:block; margin-top:3px; font-size:1.12rem; letter-spacing:-.04em; }
+    .path { display:grid; grid-template-columns:repeat(4,1fr); gap:0; counter-reset:steps; }
+    .step { padding:23px 22px 22px; border:1px solid var(--line); border-right:0; background:var(--white); min-height:205px; }
+    .step:first-child { border-radius:12px 0 0 12px; } .step:last-child { border-right:1px solid var(--line); border-radius:0 12px 12px 0; }
+    .step::before { counter-increment:steps; content:"0" counter(steps); color:#46886d; font:800 .8rem ui-monospace, monospace; }
+    .step h3 { margin:28px 0 7px; font-size:1.25rem; } .step p { margin:0; font-size:.9rem; color:var(--muted); }
+    details { border-bottom:1px solid var(--line); padding:18px 0; }
+    summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:20px; font-size:1.15rem; font-weight:800; letter-spacing:-.025em; }
+    summary::after { content:"+"; color:#438768; font-size:1.5rem; font-weight:500; } details[open] summary::after { content:"−"; }
+    details p { max-width:740px; color:var(--muted); margin:14px 35px 0 0; }
+    .start { text-align:center; padding:90px 20px; background:var(--dark); color:white; border-radius:18px; margin:86px auto; width:min(1120px, calc(100% - 40px)); }
+    .start h2 { max-width:670px; margin:14px auto 19px; font-size:clamp(2.2rem,5vw,4.5rem); } .start p { color:#b4c6bc; max-width:560px; margin:0 auto 26px; }
+    .start .button { background:var(--lime); color:var(--ink); }
+    footer { border-top:1px solid var(--line); padding:24px 0 45px; color:var(--muted); font-size:.85rem; display:flex; justify-content:space-between; }
+    @media (max-width:800px) { .hero,.lab { grid-template-columns:1fr; } .hero { padding-top:60px; } .principles { grid-template-columns:1fr; } .path { grid-template-columns:1fr 1fr; gap:10px; } .step,.step:last-child { border:1px solid var(--line); border-radius:12px; } .nav-links { display:none; } }
+    @media (max-width:480px) { .wrap { width:min(100% - 28px,1120px); } .hero-card { min-height:300px; } .path { grid-template-columns:1fr; } h1 { font-size:3.25rem; } .lab-copy,.lab-ui { padding:26px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap"><nav><a class="brand" href="#top"><span class="brand-mark">✦</span>Model Foundations</a><div class="nav-links"><a href="#principles">The three principles</a><a href="#lab">Compute lab</a><a href="#path">Learning path</a></div><a class="button light" href="#start">Start learning</a></nav></div>
+  <main id="top">
+    <section class="wrap hero">
+      <div><span class="eyebrow">Generative AI, from first principles</span><h1>Learn to build the <em>machines</em> that create.</h1><p class="lede">A clear, practical foundation for anyone who wants to understand—and eventually run—their own AI model. Start with the three things every model needs.</p><div class="hero-actions"><a class="button dark" href="#principles">Explore the fundamentals →</a><a class="button light" href="#lab">Try the compute lab</a></div></div>
+      <aside class="hero-card" aria-label="Model training terminal"><div class="terminal-top"><span>MODEL / TRAINING</span><span>● READY</span></div><div class="terminal-line"><b>›</b> dataset: stories-mini<br><b>›</b> parameters: 7.2M<br><b>›</b> device: gpu<br><br><b>›</b> training... epoch 4/12</div><div class="terminal-output"><strong>loss 0.842</strong><span>Learning patterns from examples.</span></div><div class="chip">✦ Your model starts here</div></aside>
+    </section>
+    <section class="section" id="principles"><div class="wrap"><div class="section-head"><span class="eyebrow">The mental model</span><h2>Every generative model rests on three pillars.</h2><p>Data gives a model examples. An algorithm learns from them. Compute makes the learning possible.</p></div><div class="principles">
+      <article class="principle"><span class="num">01 / INPUT</span><h3>Data</h3><p>The examples a model studies: text, images, audio, code, or structured records.</p><ul><li>Collect with permission</li><li>Clean and label carefully</li><li>Split into train, validation, test</li></ul></article>
+      <article class="principle"><span class="num">02 / LEARNING</span><h3>Algorithm</h3><p>The recipe that turns examples into a model that can make useful predictions.</p><ul><li>Architecture: the model shape</li><li>Loss: what counts as wrong</li><li>Optimiser: how it improves</li></ul></article>
+      <article class="principle"><span class="num">03 / POWER</span><h3>Compute</h3><p>The hardware, memory, and time needed to train or run the algorithm.</p><ul><li>GPU or CPU capability</li><li>Memory for weights and data</li><li>Cost, speed, and energy</li></ul></article>
+    </div></div></section>
+    <section class="section" id="lab"><div class="wrap"><div class="lab"><div class="lab-copy"><span class="eyebrow">Interactive intuition</span><h2>Estimate your model run.</h2><p>Move the controls to see how model size and data volume affect the resources you should plan for. These are friendly estimates—not a cloud bill.</p></div><div class="lab-ui"><div class="control"><label for="params">Model parameters <output id="paramsOut">7M</output></label><input id="params" type="range" min="1" max="100" value="7"></div><div class="control"><label for="examples">Training examples <output id="examplesOut">10k</output></label><input id="examples" type="range" min="1" max="100" value="10"></div><div class="estimate"><strong>Your learning setup</strong><div class="estimate-grid"><div class="metric"><span>Memory target</span><strong id="memory">1 GB</strong></div><div class="metric"><span>Training time</span><strong id="time">~10 min</strong></div><div class="metric"><span>Best first step</span><strong id="fit">Laptop</strong></div><div class="metric"><span>Focus on</span><strong id="focus">Data quality</strong></div></div></div></div></div></div></section>
+    <section class="section" id="path"><div class="wrap"><div class="section-head"><span class="eyebrow">A buildable path</span><h2>Go from curious to capable.</h2><p>Start small, measure what happens, then expand with intent.</p></div><div class="path"><article class="step"><h3>Frame a task</h3><p>Pick one bounded job: classify support tickets, generate product titles, or answer questions from documents.</p></article><article class="step"><h3>Prepare data</h3><p>Build a small, lawful, representative dataset and define what a good answer looks like.</p></article><article class="step"><h3>Run a baseline</h3><p>Use an existing small model first. Record quality, latency, and cost before training anything.</p></article><article class="step"><h3>Evaluate & iterate</h3><p>Test on held-out examples, inspect failures, improve the data or prompt, and repeat.</p></article></div></div></section>
+    <section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">Core concepts</span><h2>Know these before you train.</h2></div><details open><summary>What does “training” actually do?</summary><p>Training repeatedly shows a model examples, compares its output to the desired result, calculates an error (loss), and adjusts internal weights to reduce that error. It is pattern learning—not a database of perfect facts.</p></details><details><summary>What is the difference between training and inference?</summary><p>Training creates or improves a model and typically requires more data, time, and compute. Inference is using the finished model to generate a response; this is what happens when a visitor runs a model on your future site.</p></details><details><summary>Do I need to train a model from scratch?</summary><p>Usually no. The practical route is to start with an open, smaller base model, use prompting or retrieval, and only fine-tune when you can clearly measure a gap that data and evaluation can address.</p></details><details><summary>What makes an AI project responsible?</summary><p>Use data you have the right to use, protect private information, document limitations, evaluate for harmful failures, and keep a human review path where mistakes matter.</p></details></div></section>
+  </main>
+  <section class="start" id="start"><span class="eyebrow">Your first project</span><h2>Build one small thing that teaches you everything.</h2><p>Choose a narrow task, make a tiny dataset, and use the three principles to reason about every decision.</p><a class="button" href="#path">Follow the learning path →</a></section>
+  <footer class="wrap"><span>Model Foundations</span><span>Data · Algorithm · Compute</span></footer>
+  <script>
+    const params = document.querySelector('#params'), examples = document.querySelector('#examples');
+    const fmt = n => n >= 1000 ? `${(n / 1000).toFixed(n % 1000 ? 1 : 0)}B` : `${n}M`;
+    function updateLab() {
+      const p = +params.value, e = +examples.value;
+      document.querySelector('#paramsOut').textContent = fmt(p);
+      document.querySelector('#examplesOut').textContent = `${e}k`;
+      const memory = Math.max(1, Math.ceil(p / 9));
+      const mins = Math.max(5, Math.round(p * e / 7));
+      document.querySelector('#memory').textContent = `${memory} GB`;
+      document.querySelector('#time').textContent = mins > 100 ? `~${Math.round(mins / 60)} hr` : `~${mins} min`;
+      document.querySelector('#fit').textContent = p < 15 ? 'Laptop' : p < 55 ? 'Single GPU' : 'Cloud GPU';
+      document.querySelector('#focus').textContent = e < 25 ? 'More examples' : p > 60 ? 'Efficient serving' : 'Data quality';
+    }
+    params.addEventListener('input', updateLab); examples.addEventListener('input', updateLab); updateLab();
+  </script>
+</body>
 </html>
